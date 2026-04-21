@@ -22,61 +22,54 @@
   --font-mono: var(--font-jetbrains-mono);
 }
  
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
  
-::-webkit-scrollbar {
-  width: 4px;
-  height: 4px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: #1e1e2a;
-  border-radius: 99px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #2a2a3a;
-}
+html { -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; }
  
-html {
-  -webkit-font-smoothing: antialiased;
-}
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #1e1e2a; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #2a2a3a; }
  
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(12px); }
+  from { opacity: 0; transform: translateY(10px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-@keyframes shimmer {
-  0%   { background-position: -200% center; }
-  100% { background-position:  200% center; }
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(0); }
 }
-@keyframes pulse-dot {
+@keyframes pulseGreen {
   0%, 100% { opacity: 1; }
   50%       { opacity: 0.3; }
 }
  
-.animate-fade-up {
-  animation: fadeUp 0.4s ease forwards;
+.animate-fade-up { animation: fadeUp 0.35s ease forwards; }
+ 
+.pulse-dot { animation: pulseGreen 2s infinite; }
+ 
+.card-hover {
+  transition: box-shadow 0.2s, border-color 0.2s;
 }
-.animate-shimmer {
-  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.03) 50%, transparent 100%);
-  background-size: 200% 100%;
-  animation: shimmer 2s infinite;
+.card-hover:hover {
+  box-shadow: 0 0 0 1px rgba(79,110,247,0.25), 0 8px 32px rgba(0,0,0,0.3);
+  border-color: rgba(79,110,247,0.3) !important;
 }
-.pulse-dot {
-  animation: pulse-dot 2s infinite;
+.card-hover-green:hover {
+  box-shadow: 0 0 0 1px rgba(34,199,122,0.2), 0 8px 24px rgba(0,0,0,0.3);
+  border-color: rgba(34,199,122,0.25) !important;
 }
  
-.card-glow:hover {
-  box-shadow: 0 0 0 1px rgba(79,110,247,0.2), 0 8px 32px rgba(79,110,247,0.06);
-}
-.card-green-glow:hover {
-  box-shadow: 0 0 0 1px rgba(34,199,122,0.2), 0 8px 32px rgba(34,199,122,0.06);
-}
- 
-/* number font */
 .num { font-feature-settings: "tnum" 1; }
  
+/* Mobile bottom nav */
+.mobile-nav-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  background: #111118;
+  border-top: 1px solid #1e1e2a;
+  padding-bottom: env(safe-area-inset-bottom);
+}
